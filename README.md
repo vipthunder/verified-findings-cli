@@ -49,7 +49,3 @@ An offline, deterministic, probabilistic verification engine designed to check i
 
 ---
 
-## 5. Tools Used
-
-- **Google Antigravity:** Development orchestration, sandbox execution, directory verification, and test execution.
-- **Google Gemini:** Algorithmic design of the Gaussian KDE shrinkage function, Bayesian residual formulations, and generation of the comprehensive test suite (`test_pipeline.py`).
