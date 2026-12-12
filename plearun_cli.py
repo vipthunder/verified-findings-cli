@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-plearun_cli.py - Offline Probabilistic Fact-Checking CLI Entrypoint
+Verified_cli.py - Offline Probabilistic Fact-Checking CLI Entrypoint
 
 Usage:
     python3 plearun_cli.py REPORT RECORDS_DIR > findings.json
