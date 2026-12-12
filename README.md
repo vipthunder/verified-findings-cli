@@ -1,4 +1,4 @@
-# Offline Probabilistic Fact-Checking Engine
+# Verified-findings-cli : Offline Probabilistic Fact-Checking Engine
 
 An offline, deterministic, probabilistic verification engine designed to check incident narrative claims against heterogeneous machine records (CSV, JSON, WebVTT) using **only Python 3 standard library** (zero external dependencies, zero network calls, zero LLMs).
 
