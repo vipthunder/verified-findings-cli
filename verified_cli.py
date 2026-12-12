@@ -3,7 +3,7 @@
 Verified_cli.py - Offline Probabilistic Fact-Checking CLI Entrypoint
 
 Usage:
-    python3 plearun_cli.py REPORT RECORDS_DIR > findings.json
+    python3 verified_cli.py REPORT RECORDS_DIR > findings.json
 """
 
 import sys
@@ -15,7 +15,7 @@ from verifier_engine import verify_report
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: python3 plearun_cli.py REPORT RECORDS_DIR", file=sys.stderr)
+        print("Usage: python3 verified_cli.py REPORT RECORDS_DIR", file=sys.stderr)
         sys.exit(1)
 
     report_path = sys.argv[1]
