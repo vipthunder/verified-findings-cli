@@ -27,7 +27,6 @@ An offline, deterministic, probabilistic verification engine designed to check i
 
 ---
 
-##System Architecture
 ## System Architecture
 
 ```mermaid
