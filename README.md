@@ -28,67 +28,37 @@ An offline, deterministic, probabilistic verification engine designed to check i
 ---
 
 ##System Architecture
+## System Architecture
 
+```mermaid
 flowchart TD
-    A["Incident Narrative"] --> B["Claim Extraction"]
+    A[Incident Narrative] --> B[Claim Extraction]
+    C[CSV / JSON / WebVTT Files] --> D[Evidence Ingestion]
 
-  C["Evidence Files<br/>CSV · JSON · WebVTT"] --> D["Format-Aware Ingestion"]
+    D --> E[Timestamp Normalization]
+    E --> F[Uncertainty Estimation]
+    E --> G[Clock Synchronization using Gaussian KDE]
 
-  subgraph INGESTION["1. Evidence Ingestion"]
-        D --> E["Timestamp Normalization"]
-        D --> F["Raw Evidence Preservation<br/>Exact text · Line numbers · Object indices"]
-        E --> G["Uncertainty Priors"]
-    end
-    subgraph CLOCK["2. Clock Synchronization"]
-        E --> H["Reference Event Extraction"]
-        H --> I["Cross-Source Anchor Matching"]
-        I --> J["Gaussian KDE Clock Offset Estimation"]
-        J --> K{"Confidence ≥ 0.75?"}
-        K -->|Yes| L["Aligned Clock"]
-        K -->|No| M["Unaligned Clock<br/>σ_clock = ∞"]
-    end
-    subgraph RETRIEVAL["3. Evidence Retrieval"]
-        B --> N["BM25 Retrieval<br/>Inverted Index"]
-        F --> N
-        N --> O["Incident Proximity Filtering"]
-        O --> P["Semantic Category Compatibility"]
-    end
-    subgraph VERIFICATION["4. Probabilistic Verification"]
-        P --> Q["Uncertainty Propagation"]
-        G --> Q
-        L --> Q
-        M --> Q
-        Q --> R["Gaussian Residual<br/>Z-score and Match Probability"]
-        R --> S{"Verification Decision"}
-        S -->|P(match) ≥ 0.70| T["Provisional Match"]
-        S -->|Z > 3 and clock aligned| U["Provisional Conflict"]
-        S -->|Ambiguous evidence| V["not_settled"]
-        S -->|Missing attribute| W["not_checkable"]
-    end
-    subgraph VALIDATION["5. Deterministic Evidence Validation"]
-        T --> X["Exact Substring Quote Gate"]
-        U --> X
-        X --> Y{"Quote exists in raw source?"}
-        Y -->|Yes| Z["Verified Match / Conflict"]
-        Y -->|No| V
-    end
-    Z --> OUT["CLI Findings Output"]
-    V --> OUT
-    W --> OUT
-    OUT --> REPORT["Status · Citation · Exact Quote · Evidence"]
-    classDef input fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef process fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    classDef decision fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef success fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef output fill:#cffafe,stroke:#0891b2,color:#164e63
-    class A,C input
-    class D,E,F,G,H,I,J,N,O,P,Q,R,X process
-    class K,S,Y decision
-    class L,Z success
-    class OUT,REPORT output
+    B --> H[BM25 Evidence Retrieval]
+    F --> H
+    G --> H
 
-  ---
+    H --> I[Evidence Filtering]
+    I --> J[Bayesian Verification]
+    J --> K{Verification Result}
 
+    K -->|Match / Conflict| L[Exact Quote Validation]
+    K -->|Uncertain| M[not_settled]
+    K -->|Missing Data| N[not_checkable]
+
+    L --> O{Quote Exists in Source?}
+    O -->|Yes| P[Verified Finding]
+    O -->|No| M
+
+    P --> Q[CLI Output]
+    M --> Q
+    N --> Q
+```
 ## 2. Three Hardest Decisions
 
 1. **Shrinkage-Penalized Clock Alignment Cutoff (0.75):** Rejecting alignment on single anchors ($N=1$ yields max confidence $0.565$, while concordant $N=2$ reaches $0.811 \ge 0.75$). A false conflict severely penalizes verification; requiring multiple concordant anchors prevents jittery officer notes or unsynchronized cameras from declaring unwarranted conflicts.
