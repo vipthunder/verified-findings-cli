@@ -32,14 +32,13 @@ An offline, deterministic, probabilistic verification engine designed to check i
 flowchart TD
     A["Incident Narrative"] --> B["Claim Extraction"]
 
-    C["Evidence Files<br/>CSV · JSON · WebVTT"] --> D["Format-Aware Ingestion"]
+  C["Evidence Files<br/>CSV · JSON · WebVTT"] --> D["Format-Aware Ingestion"]
 
-    subgraph INGESTION["1. Evidence Ingestion"]
+  subgraph INGESTION["1. Evidence Ingestion"]
         D --> E["Timestamp Normalization"]
         D --> F["Raw Evidence Preservation<br/>Exact text · Line numbers · Object indices"]
         E --> G["Uncertainty Priors"]
     end
-
     subgraph CLOCK["2. Clock Synchronization"]
         E --> H["Reference Event Extraction"]
         H --> I["Cross-Source Anchor Matching"]
@@ -48,14 +47,12 @@ flowchart TD
         K -->|Yes| L["Aligned Clock"]
         K -->|No| M["Unaligned Clock<br/>σ_clock = ∞"]
     end
-
     subgraph RETRIEVAL["3. Evidence Retrieval"]
         B --> N["BM25 Retrieval<br/>Inverted Index"]
         F --> N
         N --> O["Incident Proximity Filtering"]
         O --> P["Semantic Category Compatibility"]
     end
-
     subgraph VERIFICATION["4. Probabilistic Verification"]
         P --> Q["Uncertainty Propagation"]
         G --> Q
@@ -63,13 +60,11 @@ flowchart TD
         M --> Q
         Q --> R["Gaussian Residual<br/>Z-score and Match Probability"]
         R --> S{"Verification Decision"}
-
         S -->|P(match) ≥ 0.70| T["Provisional Match"]
         S -->|Z > 3 and clock aligned| U["Provisional Conflict"]
         S -->|Ambiguous evidence| V["not_settled"]
         S -->|Missing attribute| W["not_checkable"]
     end
-
     subgraph VALIDATION["5. Deterministic Evidence Validation"]
         T --> X["Exact Substring Quote Gate"]
         U --> X
@@ -77,18 +72,15 @@ flowchart TD
         Y -->|Yes| Z["Verified Match / Conflict"]
         Y -->|No| V
     end
-
     Z --> OUT["CLI Findings Output"]
     V --> OUT
     W --> OUT
     OUT --> REPORT["Status · Citation · Exact Quote · Evidence"]
-
     classDef input fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef process fill:#ede9fe,stroke:#7c3aed,color:#3b0764
     classDef decision fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef success fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef output fill:#cffafe,stroke:#0891b2,color:#164e63
-
     class A,C input
     class D,E,F,G,H,I,J,N,O,P,Q,R,X process
     class K,S,Y decision
